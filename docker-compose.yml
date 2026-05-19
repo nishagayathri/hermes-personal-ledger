@@ -1,0 +1,124 @@
+services:
+  hermes:
+    image: ghcr.io/nousresearch/hermes-agent:latest
+    container_name: invisible-accountant-hermes
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      APP_ENV: ${APP_ENV}
+      APP_NAME: ${APP_NAME}
+      APP_TIMEZONE: ${APP_TIMEZONE}
+      HERMES_PROFILE_PATH: ${HERMES_PROFILE_PATH}
+      HERMES_CONTEXT_PATH: ${HERMES_CONTEXT_PATH}
+      HERMES_USER_PATH: ${HERMES_USER_PATH}
+      HERMES_STATE_DIR: ${HERMES_STATE_DIR}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID}
+      LEDGER_CURRENCY: ${LEDGER_CURRENCY}
+      LEDGER_RETENTION_DAYS: ${LEDGER_RETENTION_DAYS}
+      RAW_PAYLOAD_RETENTION_DAYS: ${RAW_PAYLOAD_RETENTION_DAYS}
+      NORMALIZED_EVENT_RETENTION_DAYS: ${NORMALIZED_EVENT_RETENTION_DAYS}
+      DASHBOARD_AGGREGATE_RETENTION_DAYS: ${DASHBOARD_AGGREGATE_RETENTION_DAYS}
+      LOG_LEVEL: ${LOG_LEVEL}
+      LOG_REDACTION_MODE: ${LOG_REDACTION_MODE}
+      LOG_REDACT_FIELDS: ${LOG_REDACT_FIELDS}
+      QUEUE_MAX_RETRIES: ${QUEUE_MAX_RETRIES}
+      QUEUE_RETRY_BACKOFF_MS: ${QUEUE_RETRY_BACKOFF_MS}
+      DLQ_ENABLED: ${DLQ_ENABLED}
+      DLQ_STREAM_NAME: ${DLQ_STREAM_NAME}
+      INCIDENT_FALLBACK_MODE: ${INCIDENT_FALLBACK_MODE}
+      MANUAL_RECOVERY_BATCH_SIZE: ${MANUAL_RECOVERY_BATCH_SIZE}
+    volumes:
+      - ./.hermes:/workspace/.hermes
+      - hermes_state:/workspace/.hermes/state
+    depends_on:
+      - redis
+    networks:
+      - private_net
+    healthcheck:
+      test: ["CMD", "sh", "-c", "test -d /workspace/.hermes"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: invisible-accountant-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    networks:
+      - private_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  ingress:
+    image: node:20-alpine
+    container_name: invisible-accountant-ingress
+    restart: unless-stopped
+    profiles: ["ingress"]
+    working_dir: /app
+    env_file:
+      - .env
+    environment:
+      INGRESS_BIND_HOST: ${INGRESS_BIND_HOST}
+      INGRESS_BIND_PORT: ${INGRESS_BIND_PORT}
+      INGRESS_WEBHOOK_PATH: ${INGRESS_WEBHOOK_PATH}
+      INGRESS_HMAC_SECRET: ${INGRESS_HMAC_SECRET}
+      INGRESS_MAX_SKEW_SECONDS: ${INGRESS_MAX_SKEW_SECONDS}
+      INGRESS_NONCE_TTL_SECONDS: ${INGRESS_NONCE_TTL_SECONDS}
+      LEDGER_HASH_SALT: ${LEDGER_HASH_SALT}
+      LOG_LEVEL: ${LOG_LEVEL}
+      LOG_REDACTION_MODE: ${LOG_REDACTION_MODE}
+      LOG_REDACT_FIELDS: ${LOG_REDACT_FIELDS}
+      QUEUE_MAX_RETRIES: ${QUEUE_MAX_RETRIES}
+      QUEUE_RETRY_BACKOFF_MS: ${QUEUE_RETRY_BACKOFF_MS}
+      DLQ_ENABLED: ${DLQ_ENABLED}
+      DLQ_STREAM_NAME: ${DLQ_STREAM_NAME}
+      INCIDENT_FALLBACK_MODE: ${INCIDENT_FALLBACK_MODE}
+      MANUAL_RECOVERY_BATCH_SIZE: ${MANUAL_RECOVERY_BATCH_SIZE}
+    ports:
+      - "${INGRESS_BIND_PORT}:${INGRESS_BIND_PORT}"
+    volumes:
+      - ./ingress:/app
+    command: ["sh", "-c", "npm ci && npm run start"]
+    networks:
+      - private_net
+    depends_on:
+      - hermes
+
+  dashboard:
+    image: node:20-alpine
+    container_name: invisible-accountant-dashboard
+    restart: unless-stopped
+    profiles: ["dashboard"]
+    working_dir: /app
+    env_file:
+      - .env
+    environment:
+      DASHBOARD_PORT: ${DASHBOARD_PORT}
+      DASHBOARD_DEFAULT_WINDOW_DAYS: ${DASHBOARD_DEFAULT_WINDOW_DAYS}
+      LOG_LEVEL: ${LOG_LEVEL}
+      LOG_REDACTION_MODE: ${LOG_REDACTION_MODE}
+    ports:
+      - "${DASHBOARD_PORT}:${DASHBOARD_PORT}"
+    volumes:
+      - ./dashboard:/app
+    command: ["sh", "-c", "npm ci && npm run dev -- --host 0.0.0.0 --port ${DASHBOARD_PORT}"]
+    networks:
+      - private_net
+    depends_on:
+      - hermes
+
+volumes:
+  hermes_state:
+  redis_data:
+
+networks:
+  private_net:
+    driver: bridge

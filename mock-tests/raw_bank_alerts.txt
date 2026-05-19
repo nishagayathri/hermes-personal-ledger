@@ -1,0 +1,35 @@
+[CASE_001]
+Maybank2u Alert: Card ending 1123 spent MYR 24.90 at MYNEWS KL Sentral on 2026-05-17 08:41.
+
+[CASE_002]
+Apple Pay: You paid RM58.20 to Grab *TRIP. Card: Visa 4451. Date: 18 May 2026 09:14.
+
+[CASE_003]
+MAE Notice: DuitNow transfer of MYR 300.00 to AHMAD HAFIZ completed at 2026-05-18 11:02.
+
+[CASE_004]
+TNG eWallet: Payment RM9.80 at FamilyMart Midvalley successful. Ref TXN9088873.
+
+[CASE_005]
+MBB Alert: RM128.00 spent at SHELL DAMANSARA JAYA 17/05 19:07.
+
+[CASE_006]
+Maybank2u Alert: Card ending 1123 spent MYR 24.90 at MYNEWS KL Sentral on 2026-05-17 08:41.
+
+[CASE_007]
+Apple Pay: You paid 39,90 to IKEA Bistro. Date 18/05/2026 13:02.
+
+[CASE_008]
+MAE Notice: Card tx approved at UNKNOWN MERCHANT, RM 2,499.00. If unauthorized call bank immediately.
+
+[CASE_009]
+TNG: spent at mrt station tap-in.
+
+[CASE_010]
+manual_prompt: Log now | app=Touch 'n Go eWallet | amount=1000 | currency=MYR | category=transport | note=reload for commute
+
+[CASE_011]
+manual_prompt: Defer | app=MAE by Maybank2u | reason=driving
+
+[CASE_012]
+manual_prompt: Skip once | app=RYT Bank

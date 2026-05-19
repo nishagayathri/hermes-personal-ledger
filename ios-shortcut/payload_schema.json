@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "InvisiblePersonalAccountantIngressPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "sent_at",
+    "nonce",
+    "source",
+    "channel",
+    "capture_state",
+    "payload_text",
+    "signature"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nonce": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 256
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "sms",
+        "apple_pay",
+        "manual_prompt",
+        "other"
+      ]
+    },
+    "channel": {
+      "type": "string",
+      "enum": [
+        "ios_shortcut"
+      ]
+    },
+    "capture_state": {
+      "type": "string",
+      "enum": [
+        "logged",
+        "deferred",
+        "skipped"
+      ]
+    },
+    "payload_text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000
+    },
+    "amount_minor": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "currency": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "category_hint": {
+      "type": "string",
+      "maxLength": 64
+    },
+    "source_app": {
+      "type": "string",
+      "maxLength": 128
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "signature": {
+      "type": "string",
+      "minLength": 16,
+      "maxLength": 512
+    }
+  }
+}

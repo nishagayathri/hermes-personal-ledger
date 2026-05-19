@@ -1,0 +1,149 @@
+{
+  "schema_version": "1.0.0",
+  "cases": [
+    {
+      "case_id": "CASE_001",
+      "event_id": "CASE_001_EVENT",
+      "occurred_at": "2026-05-17T08:41:00Z",
+      "source": "sms",
+      "vendor": "MYNEWS KL Sentral",
+      "amount_minor": 2490,
+      "currency": "MYR",
+      "category": "groceries",
+      "confidence": 0.96,
+      "approval_state": "auto_approved",
+      "reason_codes": ["PARSE_STRONG", "KNOWN_VENDOR"],
+      "expected_action": "commit_transaction"
+    },
+    {
+      "case_id": "CASE_002",
+      "event_id": "CASE_002_EVENT",
+      "occurred_at": "2026-05-18T09:14:00Z",
+      "source": "apple_pay",
+      "vendor": "Grab",
+      "amount_minor": 5820,
+      "currency": "MYR",
+      "category": "transport",
+      "confidence": 0.94,
+      "approval_state": "auto_approved",
+      "reason_codes": ["PARSE_STRONG", "KNOWN_VENDOR"],
+      "expected_action": "commit_transaction"
+    },
+    {
+      "case_id": "CASE_003",
+      "event_id": "CASE_003_EVENT",
+      "occurred_at": "2026-05-18T11:02:00Z",
+      "source": "sms",
+      "vendor": "AHMAD HAFIZ",
+      "amount_minor": 30000,
+      "currency": "MYR",
+      "category": "transfer",
+      "confidence": 0.9,
+      "approval_state": "needs_confirmation",
+      "reason_codes": ["TRANSFER_EVENT", "REQUIRES_USER_CONFIRMATION"],
+      "expected_action": "await_user_confirmation"
+    },
+    {
+      "case_id": "CASE_004",
+      "event_id": "CASE_004_EVENT",
+      "occurred_at": "2026-05-18T00:00:00Z",
+      "source": "sms",
+      "vendor": "FamilyMart Midvalley",
+      "amount_minor": 980,
+      "currency": "MYR",
+      "category": "groceries",
+      "confidence": 0.89,
+      "approval_state": "needs_confirmation",
+      "reason_codes": ["MISSING_EXACT_TIMESTAMP"],
+      "expected_action": "await_user_confirmation"
+    },
+    {
+      "case_id": "CASE_005",
+      "event_id": "CASE_005_EVENT",
+      "occurred_at": "2026-05-17T19:07:00Z",
+      "source": "sms",
+      "vendor": "SHELL DAMANSARA JAYA",
+      "amount_minor": 12800,
+      "currency": "MYR",
+      "category": "transport",
+      "confidence": 0.93,
+      "approval_state": "auto_approved",
+      "reason_codes": ["PARSE_STRONG", "FUEL_VENDOR_MATCH"],
+      "expected_action": "commit_transaction"
+    },
+    {
+      "case_id": "CASE_006",
+      "event_id": "CASE_006_EVENT",
+      "source": "sms",
+      "approval_state": "rejected",
+      "reason_codes": ["DUPLICATE_EVENT_IDEMPOTENCY_MATCH"],
+      "expected_action": "reject_duplicate"
+    },
+    {
+      "case_id": "CASE_007",
+      "event_id": "CASE_007_EVENT",
+      "source": "apple_pay",
+      "vendor": "IKEA Bistro",
+      "amount_minor": 3990,
+      "currency": "MYR",
+      "category": "food",
+      "confidence": 0.77,
+      "approval_state": "needs_confirmation",
+      "reason_codes": ["LOCALE_AMOUNT_FORMAT_AMBIGUITY"],
+      "expected_action": "await_user_confirmation"
+    },
+    {
+      "case_id": "CASE_008",
+      "event_id": "CASE_008_EVENT",
+      "source": "sms",
+      "vendor": "UNKNOWN MERCHANT",
+      "amount_minor": 249900,
+      "currency": "MYR",
+      "category": "uncategorized",
+      "confidence": 0.69,
+      "approval_state": "needs_confirmation",
+      "reason_codes": ["UNKNOWN_VENDOR", "HIGH_VALUE_THRESHOLD_EXCEEDED"],
+      "expected_action": "await_user_confirmation"
+    },
+    {
+      "case_id": "CASE_009",
+      "event_id": "CASE_009_EVENT",
+      "source": "sms",
+      "approval_state": "rejected",
+      "reason_codes": ["MISSING_REQUIRED_AMOUNT"],
+      "expected_action": "reject_malformed"
+    },
+    {
+      "case_id": "CASE_010",
+      "event_id": "CASE_010_EVENT",
+      "occurred_at": "2026-05-18T00:00:00Z",
+      "source": "manual_prompt",
+      "vendor": "Touch 'n Go eWallet",
+      "amount_minor": 1000,
+      "currency": "MYR",
+      "category": "transport",
+      "confidence": 0.99,
+      "approval_state": "auto_approved",
+      "reason_codes": ["MANUAL_CONFIRMED_INPUT"],
+      "expected_action": "commit_transaction"
+    },
+    {
+      "case_id": "CASE_011",
+      "event_id": "CASE_011_EVENT",
+      "source": "manual_prompt",
+      "capture_state": "deferred",
+      "approval_state": "auto_approved",
+      "reason_codes": ["CAPTURE_DEFERRED"],
+      "expected_action": "record_capture_telemetry_only"
+    },
+    {
+      "case_id": "CASE_012",
+      "event_id": "CASE_012_EVENT",
+      "source": "manual_prompt",
+      "capture_state": "skipped",
+      "approval_state": "auto_approved",
+      "reason_codes": ["CAPTURE_SKIPPED"],
+      "expected_action": "record_capture_telemetry_only"
+    }
+  ]
+}
